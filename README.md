@@ -68,9 +68,9 @@
 - **train_asr.py / train.sh / train.bat**  
   訓練腳本與啟動器；`train.{sh,bat}` 會自動啟用 `train_env`。
 
-## 預訓練模型與開源語料下載
+## 預訓練模型與示範語料下載
 
-本專案使用的預訓練模型與開源語料皆釋出於 Hugging Face：
+本專案的預訓練模型與示範語料皆釋出於 Hugging Face：
 
 **[https://huggingface.co/adi-gov-tw](https://huggingface.co/adi-gov-tw)**
 
@@ -79,7 +79,7 @@
 - **預訓練模型**：涵蓋 **國語、英語、台語、客語** 四個語種
   - 推論用模型（CTranslate2 格式）→ 放入專案根目錄 `models/`
   - 微調基底模型（HuggingFace 檢查點格式）→ 放入專案根目錄 `model_for_finetune/`
-- **開源語料**：涵蓋 **國語、英語、台語、客語語** 五個語種，可作為訓練、微調與評估之用。語料格式請對照下方「語料格式說明」放入 `sample_corpus/<dataset>/`。
+- **示範語料**：涵蓋 **國語、英語、台語、客語** 四個語種，屬示範性質，用以說明語料格式、資料整理方式及操作流程，方便使用者熟悉本專案之使用方式；實際應用時，請以使用者自身領域之資料進行訓練或微調。資料來源為 Mozilla Common Voice 22.0 與專案團隊自研語音合成模型產生，統一以 **CC0-1.0** 釋出，來源與時數詳見各語料 repo 之 `NOTICE.md`。語料格式請對照下方「語料格式說明」放入 `sample_corpus/<dataset>/`。
 
 下載方式擇一：
 
@@ -163,7 +163,7 @@ git clone https://huggingface.co/adi-gov-tw/<repo-name> models
    > 事後加裝 GPU：在 venv 內 `pip install torch --index-url https://download.pytorch.org/whl/cu124 --force-reinstall`，再 `pip install "nvidia-cublas-cu12" "nvidia-cudnn-cu12>=9,<10"`。
 
 2. **準備語料**  
-   依照上述格式放置語音資料與標註檔案；`sample_corpus/` 內已附最小範例可直接驗證流程。完整的中、英、台、客開源語料可至 [adi-gov-tw on Hugging Face](https://huggingface.co/adi-gov-tw) 下載。
+   依照上述格式放置語音資料與標註檔案；`sample_corpus/` 內已附最小範例可直接驗證流程。中、英、台、客示範語料可至 [adi-gov-tw on Hugging Face](https://huggingface.co/adi-gov-tw) 下載，用於熟悉語料格式與操作流程；實際訓練請使用自身領域之資料。
 
 3. **下載微調基底模型**  
    至 [adi-gov-tw on Hugging Face](https://huggingface.co/adi-gov-tw) 下載 HuggingFace 檢查點，並放置於專案根目錄的 `model_for_finetune/`。
@@ -231,6 +231,11 @@ python evaluate_asr.py <音檔資料夾路徑>
 
 詳見 [`api/README.md`](api/README.md)。
 
+## 授權
+
+- 本專案之程式碼與模型依 **TRAIL – Taiwan Responsible AI License v0.1** 釋出，條款全文見 [LICENSE](LICENSE)。
+- 隨同公開之示範語料（國語、英語、台語、客語）依 **CC0-1.0** 釋出，詳見 [adi-gov-tw on Hugging Face](https://huggingface.co/adi-gov-tw) 各語料 repo 之 README、LICENSE 及 NOTICE.md。
+
 ## 引用
 
 (*此處需列出專案主要貢獻者、發起人*)
@@ -247,7 +252,7 @@ authors:
 date-released: "2025-07-14"
 version: "1.0.0"
 abstract: |
-  This project provides a comprehensive framework for Automatic Speech Recognition (ASR), supporting multilingual speech processing and fine-tuning capabilities. It includes pre-trained models for Mandarin, Taiwanese, Hakka, English, and Indonesian, and tools for speech-to-text conversion and spoken language identification.
+  This project provides a comprehensive framework for Automatic Speech Recognition (ASR), supporting multilingual speech processing and fine-tuning capabilities. It includes pre-trained models for Mandarin, Taiwanese, Hakka and English, and tools for speech-to-text conversion and spoken language identification.
 
 keywords:
   - ASR
@@ -256,8 +261,8 @@ keywords:
   - Speech-to-Text
   - Open Source
 
-repository-code: "https://github.com/your-repo/asr-project"
-license: "MIT"
+repository-code: "https://github.com/adi-gov-tw/Taiwan-Tongues-ASR-CE"
+license: "LicenseRef-TRAIL-0.1"
 ```
 
 ---
