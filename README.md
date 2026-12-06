@@ -238,8 +238,6 @@ python evaluate_asr.py <音檔資料夾路徑>
 
 ## 引用
 
-(*此處需列出專案主要貢獻者、發起人*)
-
 If you use this project, please cite it as follows:
 
 ```yaml
