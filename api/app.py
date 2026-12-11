@@ -23,6 +23,9 @@ if sys.platform == "win32":
                 _bin = os.path.join(_pkg_dir, "bin")
                 if os.path.isdir(_bin):
                     os.add_dll_directory(_bin)
+                    # ctranslate2 是在第一次推論時才延遲載入 cublas64_12.dll，走一般 DLL
+                    # 搜尋順序，不會看 add_dll_directory 加的目錄，所以也要放進 PATH。
+                    os.environ["PATH"] = _bin + os.pathsep + os.environ.get("PATH", "")
         except ImportError:
             pass
 
