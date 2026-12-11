@@ -18,7 +18,6 @@ pytorch-lightning>=2.0,<3
 # 音訊處理py
 librosa>=0.10.0
 soundfile>=0.12.0
-webrtcvad>=2.0.10
 
 # 語音辨識相關
 opencc-python-reimplemented>=0.1.0
