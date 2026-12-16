@@ -1,159 +1,202 @@
-TRAIL – Taiwan Responsible AI License
-Version 0.1, September 30, 2025
 
-Preamble
-TRAIL combines LGPL copyleft (modifications must be open, linking exception allowed) with RAIL responsible use (prohibited harmful uses).
-This license applies to three components:
-TRAIL-M: Models & Weights
-TRAIL-S: Source Code & Complementary Material
-TRAIL-D: Datasets
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
 
-Definitions
-(a) Model: Machine learning architecture, weights, parameters (incl. optimizer states).
-(b) Complementary Material: Code, scripts, docs used to define, train, evaluate, and run models.
-(c) Dataset: Data used for training or evaluation.
-(d) Derivative Work: Any modification, retraining, distillation, conversion, or adaptation of the Licensed Work.
-(e) Linked Work: Applications that only call or load the model/library without modification.
-(f) Distribution: Making the Licensed Work available (download, API, remote access, etc.).
-(g) Output: The results produced by the model.
-(h) "You" (or "Your") means an individual or legal entity exercising permissions granted by this License and/or making use of the Model for whichever purpose and in any field of use, including usage of the Model in an end-use application - e.g. chatbot, translator, image generator.
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
-Section I: Intellectual Property Rights
+   1. Definitions.
 
-Copyright
-Worldwide, free, irrevocable rights to use, modify, distribute the Licensed Work and Derivatives.
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
 
-Patent
-Patent rights necessary to use the Licensed Work are granted. If you sue the Licensor, this license terminates.
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
 
-Section II: TRAIL-M (Models & Weights)
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
 
-Copyleft Requirement
-If you modify or create derivative models and distribute them, you must release them under TRAIL-M, with accessible weights or code.
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
 
-Linking Exception
-If you only call the model (API, inference, load unmodified weights), your application may use any license and need not be open-sourced.
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
 
-Distribution Conditions
-Distributions must include this license, modification notices, and use restrictions.
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
 
-Section III: TRAIL-S (Source Code & Complementary Material)
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
 
-Copyleft Requirement
-Modified source code distributed must be released under TRAIL-S.
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
 
-Linking Exception
-Applications merely linking or importing may use any license.
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
 
-Compatibility
-Compatible with permissive licenses (MIT, Apache 2.0) provided TRAIL clauses remain.
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
 
-Section IV: TRAIL-D (Datasets)
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
 
-Use & Distribution
-Datasets may be freely used, redistributed, modified.
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
 
-Derivative Datasets
-Released derivatives must include TRAIL-D with attribution.
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
 
-Privacy & Legality
-Users must ensure dataset usage complies with privacy and law.
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
 
-Section V: Disclaimer & Liability
-Licensed Work is provided “AS IS,” without warranty.
-Licensors/contributors are not liable for damages.
-Any additional warranties/obligations are solely your responsibility.
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
 
-Attachment A
-Use Restrictions
-ou agree not to use the Model or its Derivatives in any of the following ways:
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
 
-1. Legal
-(a) In any way that violates any applicable national, federal, state, local or international law or regulation.
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
 
-2. Harm and Discrimination
-(a) For the purpose of exploiting, Harming or attempting to exploit or Harm minors in any way;
-(b) To generate or disseminate false information with the purpose of Harming others;
-(c) To generate or disseminate personal identifiable information that can be used to Harm an individual;
-(d) To defame, disparage or otherwise harass others;
-(e) For any use intended to or which has the effect of Harming individuals or groups based on online or offline social behavior or known or predicted personal or personality characteristics
-(f) To exploit any of the vulnerabilities of a specific group of persons based on their age, social, physical or mental characteristics, in order to materially distort the behavior of a person belonging to that group in a manner that causes or is likely to cause that person or another person Harm
-(g) For any use intended to or which has the effect of discriminating against individuals or groups based on legally protected characteristics or categories.
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
 
-3. Transparency
-(a) To generate or disseminate machine-generated information or content in any medium  without expressly and intelligibly disclaiming that it is machine-generated;
-(b) To impersonate or attempt to impersonate human beings for purposes of deception;
-(c) For fully automated decision making that adversely impacts an individual’s legal rights or otherwise creates or modifies a binding, enforceable obligation.
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
 
-TRAIL – Taiwan Responsible AI License
-Version 0.1, September 30, 2025
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
 
-前言 / Preamble
-TRAIL 結合 LGPL 的共享精神（修改必須開源、允許鏈接例外）與 RAIL 的責任限制（禁止違法或有害用途）。
-本條款適用於三個部分：
-TRAIL-M：模型與權重
-TRAIL-S：程式碼與輔助材料
-TRAIL-D：資料集
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
 
-定義
-(a) Model：包含架構、權重、參數（含 optimizer 狀態等）的機器學習模型。
-(b) Complementary Material：與模型相關的程式碼、腳本、文件，用於定義、訓練、推論、評估。
-(c) Dataset：用於訓練或評估模型的資料集。
-(d) Derivative Work：對模型、程式碼或資料集進行修改、再訓練、蒸餾、轉換或其他衍生之成果。
-(e) Linked Work：僅呼叫或載入模型／程式庫，未修改本身之應用程式。
-(f) Distribution：向第三方提供模型、程式碼或資料集的方式（下載、API、遠端存取等）。
-(g) Output：模型執行所產生的輸出。
-(h) 「你」（或「你的」）：指依本授權行使權限，及／或以任何目的、於任何使用領域中使用本模型的個人或法人實體，包括在最終使用應用程式中使用模型的情境，例如：chatbot, translator, image generator。
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
 
-第一節：智慧財產權授權 / Intellectual Property Rights
-著作權授權
-每位貢獻者授予你全球、免費、不可撤回的權利，使用、修改、散布 Licensed Work 與衍生版本。
-專利授權
-在法律允許範圍內，授予實施 Licensed Work 所需之專利使用權。若你對授權方提起專利訴訟，本授權即終止。
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
 
-第二節：TRAIL-M（模型與權重）
-修改必須開源
-若你修改或建立衍生模型並加以分發，必須以 TRAIL-M 公開，並提供可存取之權重或程式碼。
-允許連接例外
-若僅透過 API、推論或載入模型使用，應用程式可任意授權，無需開源。
-分發條件
-分發時需附上本授權副本、修改標示、以及使用限制。
+   END OF TERMS AND CONDITIONS
 
-第三節：TRAIL-S（程式碼與輔助材料）
-修改必須開源
-若修改並再分發程式碼，必須以 TRAIL-S 公開。
-允許連接例外
-僅引用或鏈接程式庫之應用程式可任意授權，無需開源。
-授權相容性
-可與 MIT、Apache 2.0 等授權共存，但不得移除 TRAIL 條款。
+   APPENDIX: How to apply the Apache License to your work.
 
-第四節：TRAIL-D（資料集）
-使用與分發
-資料集可自由使用、再分發、修改。
-衍生資料集
-若公開衍生版本，必須附帶 TRAIL-D 並標示來源。
-隱私與合法性
-使用者須確保資料不侵犯隱私或違反法律。
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
 
-第五節：免責與責任限制 / Disclaimer & Liability
-Licensed Work 按「現況」提供，不附任何保證。
-作者與貢獻者不對任何損害負責。
-額外保固或義務僅由分發者自行承擔。
+   Copyright 2025 Taiwan Mobile Co., Ltd.
 
-附件 A 使用限制
-你同意不得以下列方式使用本模型或其衍生作品：
-1. 法律 (Legal)
-(a) 以任何違反適用的國家、聯邦、州、省、市或國際法律或法規的方式使用。
-2. 傷害與歧視 (Harm and Discrimination)
-(a) 以任何方式剝削、傷害或企圖剝削、傷害未成年人；
-(b) 為傷害他人之目的而生成或散布虛假資訊；
-(c) 生成或散布可用來傷害個人的個人識別資訊；
-(d) 誹謗、貶低或以其他方式騷擾他人；
-(e) 基於線上或線下的社交行為，或已知或預測的個人／人格特徵，從事意圖或實際上對個人或群體造成傷害的任何使用；
-(f) 利用特定群體因年齡、社會、身體或心理特徵的弱勢，對該群體成員的行為進行重大扭曲，造成或可能造成該人或他人受到傷害；
-(g) 任何意圖或實際上基於法律保護的特徵或類別，對個人或群體進行歧視的使用。
-3. 透明性 (Transparency)
-(a) 在任何媒介中生成或散布機器生成的資訊或內容，而未明確且清楚地聲明其為機器生成；
-(b) 冒充或企圖冒充人類，以達成欺騙目的；
-(c) 在完全自動化的決策過程中使用，若該決策對個人的法律權利造成不利影響，或創建／修改具有約束力、可執行的義務。
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
 
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.

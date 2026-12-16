@@ -433,7 +433,7 @@ keywords:
   - Open Source
 
 repository-code: "https://github.com/your-repo/asr-project"
-license: "MIT"
+license: "Apache-2.0"
 ```
 
 ---
