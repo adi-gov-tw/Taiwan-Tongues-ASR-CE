@@ -233,7 +233,7 @@ python evaluate_asr.py <音檔資料夾路徑>
 
 ## 授權
 
-- 本專案之程式碼與模型依 **TRAIL – Taiwan Responsible AI License v0.1** 釋出，條款全文見 [LICENSE](LICENSE)。
+- 本專案之程式碼與模型依 **Apache License 2.0** 釋出，條款全文見 [LICENSE](LICENSE)。
 - 隨同公開之示範語料（國語、英語、台語、客語）依 **CC0-1.0** 釋出，詳見 [adi-gov-tw on Hugging Face](https://huggingface.co/adi-gov-tw) 各語料 repo 之 README、LICENSE 及 NOTICE.md。
 
 ## 引用
@@ -262,7 +262,7 @@ keywords:
   - Open Source
 
 repository-code: "https://github.com/adi-gov-tw/Taiwan-Tongues-ASR-CE"
-license: "LicenseRef-TRAIL-0.1"
+license: "Apache-2.0"
 ```
 
 ---
