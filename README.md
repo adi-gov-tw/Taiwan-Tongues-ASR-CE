@@ -123,7 +123,7 @@ git clone https://huggingface.co/adi-gov-tw/<repo-name> models
 
 1. **安裝依賴套件**
 
-   請先安裝 **Python 3.10 以上版本**（本專案最低要求 3.10）。提供一鍵安裝腳本，自動建立 `train_env/` 並安裝 `requirements.txt`。腳本會優先採用 `py -3.10`（Windows）或 `python3.10`（Linux/macOS）；找不到時則回退到任一 `>=3.10` 的直譯器。會以 `nvidia-smi` 偵測 NVIDIA GPU：偵測到時安裝 CUDA 12.4 版 PyTorch 與 cuDNN 9 / cuBLAS（faster-whisper 推論需要）；否則安裝 CPU 版。
+   請先安裝 **Python 3.10 以上版本**（本專案最低要求 3.10）。提供一鍵安裝腳本，自動建立 `train_env/` 並安裝 `requirements.txt`。腳本會優先採用 `py -3.10`（Windows）或 `python3.10`（Linux/macOS）；找不到時則回退到任一 `>=3.10` 的直譯器。會以 `scripts/select_torch_index.py` 透過 `nvidia-smi` 偵測 NVIDIA GPU：RTX 50 系列等 Blackwell 顯卡（運算能力 10.0 以上）安裝 CUDA 12.8 版 PyTorch，其他 NVIDIA GPU 安裝 CUDA 12.4 版，兩者都會加裝 cuDNN 9 / cuBLAS（faster-whisper 推論需要）；沒有 GPU 則安裝 CPU 版。要指定其他版本時，先設定環境變數 `TORCH_INDEX_URL`（例如 `https://download.pytorch.org/whl/cu126`）再執行腳本。
 
    > Windows 取得 Python 3.10：執行 `py install 3.10` 或前往 [python.org 下載](https://www.python.org/downloads/release/python-31011/)。
    > Linux：透過 `apt` / `pyenv` 安裝 `python3.10` 或更新版。
@@ -152,7 +152,7 @@ git clone https://huggingface.co/adi-gov-tw/<repo-name> models
 
    pip install --upgrade pip
 
-   # 依硬體擇一：有 NVIDIA GPU
+   # 依硬體擇一：有 NVIDIA GPU（RTX 50 系列等 Blackwell 顯卡請把 cu124 改成 cu128）
    pip install torch --index-url https://download.pytorch.org/whl/cu124
    pip install "nvidia-cublas-cu12" "nvidia-cudnn-cu12>=9,<10"
    # 無 GPU
@@ -160,7 +160,14 @@ git clone https://huggingface.co/adi-gov-tw/<repo-name> models
 
    pip install -r requirements.txt
    ```
-   > 事後加裝 GPU：在 venv 內 `pip install torch --index-url https://download.pytorch.org/whl/cu124 --force-reinstall`，再 `pip install "nvidia-cublas-cu12" "nvidia-cudnn-cu12>=9,<10"`。
+   > 事後加裝 GPU：在 venv 內 `pip install torch --index-url https://download.pytorch.org/whl/cu124 --force-reinstall`（RTX 50 系列改用 `cu128`），再 `pip install "nvidia-cublas-cu12" "nvidia-cudnn-cu12>=9,<10"`。
+
+   > **RTX 50 系列（Blackwell）**：CUDA 12.4 版 PyTorch 沒有編入 `sm_120` 架構，訓練時會出現 `no kernel image is available for execution on the device`。請使用 CUDA 12.8 版（`cu128`），並將顯示卡驅動更新到 570 版以上。可用下列指令確認：
+   > ```bash
+   > nvidia-smi --query-gpu=name,compute_cap,driver_version --format=csv
+   > python -c "import torch; print(torch.__version__, torch.cuda.is_available(), torch.cuda.get_arch_list())"
+   > ```
+   > `get_arch_list()` 的結果需包含 `sm_120`。
 
 2. **準備語料**  
    依照上述格式放置語音資料與標註檔案；`sample_corpus/` 內已附最小範例可直接驗證流程。中、英、台、客示範語料可至 [adi-gov-tw on Hugging Face](https://huggingface.co/adi-gov-tw) 下載，用於熟悉語料格式與操作流程；實際訓練請使用自身領域之資料。

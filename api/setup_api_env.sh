@@ -63,15 +63,12 @@ python -m pip install --upgrade pip
 
 echo
 echo "偵測 NVIDIA GPU..."
-if command -v nvidia-smi >/dev/null 2>&1 && nvidia-smi >/dev/null 2>&1; then
-    echo "偵測到 NVIDIA GPU；安裝 CUDA 12.4 版 PyTorch。"
-    TORCH_INDEX="https://download.pytorch.org/whl/cu124"
-    TORCH_LABEL="CUDA 12.4"
-else
-    echo "未偵測到 NVIDIA GPU；安裝 CPU 版 PyTorch。"
-    TORCH_INDEX="https://download.pytorch.org/whl/cpu"
-    TORCH_LABEL="CPU"
-fi
+# 依顯卡選擇 PyTorch 版本（RTX 50 系列等 Blackwell 顯卡需要 CUDA 12.8 版）；
+# 可用環境變數 TORCH_INDEX_URL 指定其他下載來源。
+TORCH_SELECT=$(python scripts/select_torch_index.py)
+TORCH_INDEX="${TORCH_SELECT%%|*}"
+TORCH_LABEL="${TORCH_SELECT#*|}"
+echo "PyTorch 版本：$TORCH_LABEL（$TORCH_INDEX）"
 
 echo
 echo "正在安裝 PyTorch ($TORCH_LABEL)..."

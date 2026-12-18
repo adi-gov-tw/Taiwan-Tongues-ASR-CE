@@ -69,16 +69,16 @@ python -m pip install --upgrade pip
 
 echo.
 echo Detecting NVIDIA GPU...
-nvidia-smi >nul 2>&1
-if errorlevel 1 (
-    echo No NVIDIA GPU detected; installing CPU PyTorch.
-    set TORCH_INDEX=https://download.pytorch.org/whl/cpu
-    set TORCH_LABEL=CPU
-) else (
-    echo NVIDIA GPU detected; installing CUDA 12.4 PyTorch.
-    set TORCH_INDEX=https://download.pytorch.org/whl/cu124
-    set TORCH_LABEL=CUDA 12.4
+rem Pick the PyTorch build for the detected GPU (Blackwell / RTX 50 series needs CUDA 12.8).
+rem Set TORCH_INDEX_URL to override the download index.
+set TORCH_INDEX=
+set TORCH_LABEL=
+for /f "tokens=1,* delims=|" %%a in ('python scripts\select_torch_index.py') do (
+    set "TORCH_INDEX=%%a"
+    set "TORCH_LABEL=%%b"
 )
+if not defined TORCH_INDEX goto :install_failed
+echo PyTorch build: %TORCH_LABEL% [%TORCH_INDEX%]
 
 echo.
 echo Installing PyTorch (%TORCH_LABEL%)...
