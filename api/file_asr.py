@@ -66,6 +66,7 @@ from auth_shared import (
 )
 from auth_api import router as auth_router, auth_startup
 import punctuation as punctuation_module
+import repetition as repetition_module
 
 BASE_DIR = Path(__file__).parent
 
@@ -485,7 +486,9 @@ async def create_subtitle_task(
                         word_timestamps=False,
                         vad_filter=True,
                         beam_size=5,
-                        condition_on_previous_text=True,
+                        # 長音檔以時間戳逐窗解碼時，若以前一窗的輸出當提示，
+                        # 某一窗出現的重複迴圈會一路延續到後面的視窗（issue #25），故關閉。
+                        condition_on_previous_text=False,
                         initial_prompt="",
                     )
                     total_duration = float(getattr(info, "duration", 0) or 0)
@@ -532,6 +535,25 @@ async def create_subtitle_task(
                     (getattr(seg, "text", "") or "").replace("\r", " ").replace("\n", " ").strip()
                     for seg in segments_list
                 ]
+
+                # 清理 Whisper 長音檔的重複迴圈：segment 內連續重複的片語只保留一次、
+                # 與上一段內容相同的 segment 整段略過（見 repetition.py、issue #25）。
+                # 任何例外回退原文，不會讓任務 fail。
+                try:
+                    segments_list, segment_texts, cleanup = repetition_module.clean_segments(
+                        segments_list, segment_texts
+                    )
+                except Exception as e:
+                    logger.warning(f"任務 {_task_id} 重複迴圈清理失敗，沿用原文: {e}")
+                    cleanup = []
+                reasons = {
+                    "trim_repetition": "收斂段內重複迴圈",
+                    "drop_duplicate": "略過與上一段重複的段落",
+                }
+                for action, start, end, text in cleanup:
+                    logger.warning(
+                        f"任務 {_task_id} {reasons.get(action, action)} [{start:.2f}-{end:.2f}]：{text[:200]}"
+                    )
 
                 # 標點符號處理：使用 zhpr（p208p2002/zh-wiki-punctuation-restore），
                 # 模型約 100MB；CPU/GPU 皆能跑。任何例外回退原文，不會讓任務 fail。
