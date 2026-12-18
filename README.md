@@ -38,6 +38,8 @@
 ├── train_asr.py                      # 訓練腳本（支援多語混訓 `ds:lang` 寫法）
 ├── evaluate_asr.py                   # 訓練後批次測試工具（轉錄+CER 評估）
 ├── cer.py                            # CER 計算工具
+├── mer.py                            # 混說逐字稿 MER 計算工具（漢字逐字、拼音逐詞）
+├── tests/                            # 單元測試（pytest，不需 GPU）
 ├── train.sh / .bat                   # 執行訓練（自動啟用 train_env）
 ├── setup_train_env.sh / .bat         # 訓練 venv 一鍵建置（train_env）
 ├── requirements.txt                  # 訓練/推論依賴
@@ -225,6 +227,35 @@ git clone https://huggingface.co/adi-gov-tw/<repo-name> models
 ```bash
 python evaluate_asr.py <音檔資料夾路徑>
 # 例：python evaluate_asr.py test_dataset
+```
+
+#### CER 計算方式（`cer.py`）
+
+- 以**最小編輯距離（Levenshtein）**對齊參考文本與 ASR 結果，替換、刪除、插入三類錯誤之和除以參考文本字數即為 CER。有安裝 `rapidfuzz`（`jiwer` 的相依套件）時使用其 C 實作，否則退回純 Python 版本，兩者結果相同。
+- 計入的字元為漢字（含 CJK 擴充 A～H 與相容漢字，台語、客語用字如「𪜶」不會被移除）與英文字母；標點、空白不計。
+- ASR 輸出為空時視為全部刪除（CER = 1），不會從平均值中排除。
+
+#### 混說逐字稿的 MER（`mer.py`）
+
+國語、台語、英語混說時，CER 會把英文單字與台語羅馬字拆成字母計算，帶調符的台羅字母（如 â、ó）也會被移除。`mer.py` 改以**漢字逐字、拼音文字逐詞**計算混合錯誤率（MER）：
+
+- 漢字（含擴充區）每字一個 token；英文單字、台羅／白話字音節各為一個 token，`tâi-lâm`、`khiàm--tsit` 依連字號拆成音節，數字調號（`li2`）跟著音節。
+- 比對前做 Unicode NFC 正規化與小寫；`--strip-tones` 會再移除調符與數字調號，用來區分「音節錯」與「只有聲調錯」。
+- 報告依參考文本的文字類型（`han`／`latin`／`number`）拆出替換、刪除數。
+
+```bash
+python mer.py "我今仔日去 hospital 看 i-sing" "我今仔日去 hospitals 看醫生"
+python mer.py --ref-file ref.txt --hyp-file hyp.txt --json
+python mer.py --strip-tones "tâi-lâm lâng" "tai-lam lang"
+```
+
+### 執行單元測試
+
+單元測試只用合成文字，不需要 GPU、模型或音檔：
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q tests
 ```
 
 ## 離線辨識與即時辨識 API

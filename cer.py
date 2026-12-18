@@ -1,6 +1,19 @@
-import difflib
 import re
-import html
+
+try:  # rapidfuzz 已是 jiwer 的相依套件；沒裝時退回純 Python 版本
+    from rapidfuzz.distance import Levenshtein as _rf_levenshtein
+except ImportError:  # pragma: no cover - 由測試以 monkeypatch 覆蓋
+    _rf_levenshtein = None
+
+# 計入 CER 的字元：CJK 統一漢字（基本區、擴充 A～H、相容漢字）與英文字母。
+# 台語、客語常用的擴充區漢字（例如「𪜶」U+2A736）在舊版範圍 一-龥 之外，會被整個刪掉。
+CJK_CHAR_CLASS = (
+    "\u3400-\u4dbf"  # 擴充 A
+    "\u4e00-\u9fff"  # 基本區
+    "\uf900-\ufaff"  # 相容漢字
+    "\U00020000-\U0003134f"  # 擴充 B～H 與相容補充
+)
+_NOT_COUNTED_RE = re.compile(f"[^{CJK_CHAR_CLASS}a-zA-Z]")
 
 # 同音字或特定替換詞的強制轉換表
 # 鍵是原始字，值是目標字
@@ -87,32 +100,6 @@ def arabic_to_chinese_number(num_str):
 
 # 清理文本、數字
 def clean_text(text, to_lower=True):
-    # 將所有換行符（\n）替換為
-    text_processed = text.replace("\n", " ").replace("\r", "")
-
-    # 執行同音字或其他指定字詞的強制轉換
-    # 這必須在移除標點和空格之前進行，以確保原始字詞能被匹配到
-    for old_char, new_char in HOMOPHONE_MAPPING.items():
-        text_processed = text_processed.replace(old_char, new_char)
-
-    # 數字轉換為中文數字 (在移除空格和標點之前進行，以確保數字本身是連續的)
-    temp_text_with_chinese_numbers = ""
-    last_idx = 0
-    # 找到所有連續的數字序列
-    for m in re.finditer(r"\d+", text_processed):
-        # 添加數字之前的部分
-        temp_text_with_chinese_numbers += text_processed[last_idx : m.start()]
-        # 添加轉換後的中文數字
-        temp_text_with_chinese_numbers += arabic_to_chinese_number(m.group(0))
-        last_idx = m.end()
-    # 添加數字之後的剩餘部分
-    temp_text_with_chinese_numbers += text_processed[last_idx:]
-    text_processed = temp_text_with_chinese_numbers
-    cleaned_text = re.sub(r"[^\w]", "", text_processed).replace(" ", "")
-    cleaned_text = re.sub(
-        r"[^\u4e00-\u9fa5a-zA-Z]", "", text_processed
-    )  # 移除所有非中文和非英文字符
-    cleaned_text = cleaned_text.replace(" ", "")
     final_text = text.replace("\n", "").replace("\r", "")  # 移除換行符
 
     # 執行同音字替換
@@ -129,12 +116,80 @@ def clean_text(text, to_lower=True):
     temp_final_text += final_text[last_idx:]
     final_text = temp_final_text
 
-    # 移除所有非漢字、非英文字母的字符，並移除所有空格
-    # \u4e00-\u9fa5 是中文字的 Unicode 範圍
-    # a-zA-Z 是英文字母
-    cleaned_text = re.sub(r"[^\u4e00-\u9fa5a-zA-Z]", "", final_text)
+    # 移除所有非漢字、非英文字母的字符（含空格）
+    cleaned_text = _NOT_COUNTED_RE.sub("", final_text)
 
-    return cleaned_text.lower() if to_lower else cleaned_text.lower()
+    return cleaned_text.lower() if to_lower else cleaned_text
+
+
+def _levenshtein_opcodes_py(ref, hyp):
+    """純 Python 的最小編輯距離對齊，輸出與 difflib 相同格式的 opcodes。
+
+    replace 區段的兩邊長度一定相等，插入與刪除各自成段。
+    """
+    n, m = len(ref), len(hyp)
+    dist = [[0] * (m + 1) for _ in range(n + 1)]
+    for i in range(1, n + 1):
+        dist[i][0] = i
+    for j in range(1, m + 1):
+        dist[0][j] = j
+    for i in range(1, n + 1):
+        row, prev = dist[i], dist[i - 1]
+        ci = ref[i - 1]
+        for j in range(1, m + 1):
+            row[j] = min(
+                prev[j] + 1,  # 刪除
+                row[j - 1] + 1,  # 插入
+                prev[j - 1] + (ci != hyp[j - 1]),  # 相同或替換
+            )
+
+    # 回溯：同分時優先 equal，其次刪除、插入，最後才是替換
+    steps = []
+    i, j = n, m
+    while i > 0 or j > 0:
+        if (
+            i > 0
+            and j > 0
+            and ref[i - 1] == hyp[j - 1]
+            and dist[i][j] == dist[i - 1][j - 1]
+        ):
+            steps.append("equal")
+            i, j = i - 1, j - 1
+        elif i > 0 and dist[i][j] == dist[i - 1][j] + 1:
+            steps.append("delete")
+            i -= 1
+        elif j > 0 and dist[i][j] == dist[i][j - 1] + 1:
+            steps.append("insert")
+            j -= 1
+        else:
+            steps.append("replace")
+            i, j = i - 1, j - 1
+    steps.reverse()
+
+    opcodes = []
+    i = j = 0
+    for tag in steps:
+        di = 0 if tag == "insert" else 1
+        dj = 0 if tag == "delete" else 1
+        if opcodes and opcodes[-1][0] == tag:
+            t, i1, _, j1, _ = opcodes[-1]
+            opcodes[-1] = (t, i1, i + di, j1, j + dj)
+        else:
+            opcodes.append((tag, i, i + di, j, j + dj))
+        i, j = i + di, j + dj
+    return opcodes
+
+
+def levenshtein_opcodes(ref, hyp):
+    """回傳 ref -> hyp 的最小編輯距離對齊 (tag, i1, i2, j1, j2)。
+
+    舊版用 difflib.SequenceMatcher，它找的是「最長相同區塊」而不是最小編輯，
+    而且字串長度 200 以上時預設 autojunk 會把常見字當成垃圾忽略，
+    兩者都會讓長逐字稿的 CER 嚴重高估。
+    """
+    if _rf_levenshtein is not None:
+        return [tuple(op) for op in _rf_levenshtein.opcodes(ref, hyp)]
+    return _levenshtein_opcodes_py(ref, hyp)
 
 
 # 計算 CER 並逐字處理顏色
@@ -146,9 +201,7 @@ def calculate_cer(reference, hypothesis):
     result.reference_cleaned = clean_text(reference)
     result.hypothesis_cleaned = clean_text(hypothesis)
 
-    sm = difflib.SequenceMatcher(
-        None, result.reference_cleaned, result.hypothesis_cleaned
-    )
+    opcodes = levenshtein_opcodes(result.reference_cleaned, result.hypothesis_cleaned)
 
     result_reference, result_hypothesis = "", ""
     substitutions_count = 0
@@ -163,7 +216,7 @@ def calculate_cer(reference, hypothesis):
     deletions_errors = []
     insertions_errors = []
 
-    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+    for tag, i1, i2, j1, j2 in opcodes:
         if tag == "replace":  # 替換
             ref_substr = result.reference_cleaned[i1:i2]
             hyp_substr = result.hypothesis_cleaned[j1:j2]
@@ -307,10 +360,14 @@ def compare_texts(reference_text, hypothesis_text):
         hypothesis_text (str): ASR 轉譯文本
 
     Returns:
-        CERResult: 包含所有比對結果的物件
+        CERResult: 包含所有比對結果的物件；參考文本為空時回傳 None。
+        ASR 輸出為空是有效結果（全部算刪除錯誤，CER = 1），
+        不能回傳 None，否則批次平均 CER 會把辨識失敗的檔案排除而偏低。
     """
-    if not reference_text or not hypothesis_text:
+    if not reference_text:
         return None
+    if hypothesis_text is None:
+        hypothesis_text = ""
 
     return calculate_cer(reference_text, hypothesis_text)
 
