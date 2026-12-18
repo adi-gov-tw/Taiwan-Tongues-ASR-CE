@@ -39,6 +39,9 @@
 - `punctuation.py`：File ASR 完成後對逐字稿加標點符號的後處理模組
   （以 [zhpr](https://pypi.org/project/zhpr/) + `p208p2002/zh-wiki-punctuation-restore`
   約 100MB，CPU/GPU 皆能跑；任何例外回退原文）。
+- `repetition.py`：File ASR 解碼後清理長音檔的重複迴圈（段內連續重複的片語只保留一次、
+  與上一段相同的段落略過；純文字比對，不依賴逐字時間戳）。File ASR 預設
+  `condition_on_previous_text=False`，避免迴圈延續到後續視窗（見 issue #25）。
 
 ---
 
