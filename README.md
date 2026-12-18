@@ -227,6 +227,21 @@ python evaluate_asr.py <音檔資料夾路徑>
 # 例：python evaluate_asr.py test_dataset
 ```
 
+#### CER 計算方式（`cer.py`）
+
+- 以**最小編輯距離（Levenshtein）**對齊參考文本與 ASR 結果，替換、刪除、插入三類錯誤之和除以參考文本字數即為 CER。有安裝 `rapidfuzz`（`jiwer` 的相依套件）時使用其 C 實作，否則退回純 Python 版本，兩者結果相同。
+- 計入的字元為漢字（含 CJK 擴充 A～H 與相容漢字，台語、客語用字如「𪜶」不會被移除）與英文字母；標點、空白不計。
+- ASR 輸出為空時視為全部刪除（CER = 1），不會從平均值中排除。
+
+### 執行單元測試
+
+單元測試只用合成文字，不需要 GPU、模型或音檔：
+
+```bash
+pip install -r requirements-dev.txt
+python -m pytest -q tests
+```
+
 ## 離線辨識與即時辨識 API
 
 詳見 [`api/README.md`](api/README.md)。
